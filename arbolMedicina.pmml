@@ -1,0 +1,1162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PMML version="4.2" xmlns="http://www.dmg.org/PMML-4_2">
+  <Header copyright="nicog">
+    <Application name="KNIME" version="5.8.0"/>
+  </Header>
+  <DataDictionary numberOfFields="21">
+    <DataField name="Temperature" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.84388865952023" rightMargin="1.6701208874238447"/>
+    </DataField>
+    <DataField name="Age" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7378339545314165" rightMargin="1.6926486084493269"/>
+    </DataField>
+    <DataField name="BMI" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7235595964330368" rightMargin="1.746749426136797"/>
+    </DataField>
+    <DataField name="Humidity" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7943989226719061" rightMargin="1.7246743508786249"/>
+    </DataField>
+    <DataField name="AQI" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7300505734669058" rightMargin="1.744072384362836"/>
+    </DataField>
+    <DataField name="Heart_Rate" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.709137413868585" rightMargin="1.684701771732258"/>
+    </DataField>
+    <DataField name="Gender_Male" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Headache_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Body_Ache_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Fatigue_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Chronic_Conditions_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Allergies_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Smoking_History_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Alcohol_Consumption_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Physical_Activity_Moderate" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Physical_Activity_Sedentary" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Diet_Type_Vegan" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Diet_Type_Vegetarian" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Blood_Pressure_Low" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Blood_Pressure_Normal" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Recommended_Medication" optype="categorical" dataType="string">
+      <Value value="0"/>
+      <Value value="2"/>
+      <Value value="1"/>
+    </DataField>
+  </DataDictionary>
+  <TreeModel modelName="DecisionTree" functionName="classification" splitCharacteristic="binarySplit" missingValueStrategy="lastPrediction" noTrueChildStrategy="returnNullPrediction">
+    <MiningSchema>
+      <MiningField name="Temperature" invalidValueTreatment="asIs"/>
+      <MiningField name="Age" invalidValueTreatment="asIs"/>
+      <MiningField name="BMI" invalidValueTreatment="asIs"/>
+      <MiningField name="Humidity" invalidValueTreatment="asIs"/>
+      <MiningField name="AQI" invalidValueTreatment="asIs"/>
+      <MiningField name="Heart_Rate" invalidValueTreatment="asIs"/>
+      <MiningField name="Gender_Male" invalidValueTreatment="asIs"/>
+      <MiningField name="Headache_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Body_Ache_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Fatigue_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Chronic_Conditions_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Allergies_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Smoking_History_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Alcohol_Consumption_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Physical_Activity_Moderate" invalidValueTreatment="asIs"/>
+      <MiningField name="Physical_Activity_Sedentary" invalidValueTreatment="asIs"/>
+      <MiningField name="Diet_Type_Vegan" invalidValueTreatment="asIs"/>
+      <MiningField name="Diet_Type_Vegetarian" invalidValueTreatment="asIs"/>
+      <MiningField name="Blood_Pressure_Low" invalidValueTreatment="asIs"/>
+      <MiningField name="Blood_Pressure_Normal" invalidValueTreatment="asIs"/>
+      <MiningField name="Recommended_Medication" invalidValueTreatment="asIs" usageType="target"/>
+    </MiningSchema>
+    <Node id="0" score="2" recordCount="1826.0">
+      <True/>
+      <ScoreDistribution value="0" recordCount="607.0"/>
+      <ScoreDistribution value="2" recordCount="610.0"/>
+      <ScoreDistribution value="1" recordCount="609.0"/>
+      <Node id="1" score="2" recordCount="1005.0">
+        <SimplePredicate field="Temperature" operator="lessOrEqual" value="-0.08378055659147282"/>
+        <ScoreDistribution value="0" recordCount="205.0"/>
+        <ScoreDistribution value="2" recordCount="610.0"/>
+        <ScoreDistribution value="1" recordCount="190.0"/>
+        <Node id="4" score="0" recordCount="359.0">
+          <SimplePredicate field="Temperature" operator="lessOrEqual" value="-0.7249261571714307"/>
+          <ScoreDistribution value="0" recordCount="205.0"/>
+          <ScoreDistribution value="2" recordCount="0.0"/>
+          <ScoreDistribution value="1" recordCount="154.0"/>
+          <Node id="7" score="0" recordCount="187.0">
+            <SimplePredicate field="Temperature" operator="lessOrEqual" value="-1.1341432191758871"/>
+            <ScoreDistribution value="0" recordCount="155.0"/>
+            <ScoreDistribution value="2" recordCount="0.0"/>
+            <ScoreDistribution value="1" recordCount="32.0"/>
+            <Node id="11" score="0" recordCount="116.0">
+              <SimplePredicate field="Age" operator="lessOrEqual" value="0.6268173772639571"/>
+              <ScoreDistribution value="0" recordCount="114.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="2.0"/>
+              <Node id="13" score="0" recordCount="103.0">
+                <SimplePredicate field="AQI" operator="lessOrEqual" value="1.4007561390195247"/>
+                <ScoreDistribution value="0" recordCount="103.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+              <Node id="14" score="0" recordCount="13.0">
+                <SimplePredicate field="AQI" operator="greaterThan" value="1.4007561390195247"/>
+                <ScoreDistribution value="0" recordCount="11.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="2.0"/>
+                <Node id="16" score="1" recordCount="2.0">
+                  <SimplePredicate field="BMI" operator="lessOrEqual" value="-0.8132995918420749"/>
+                  <ScoreDistribution value="0" recordCount="0.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="2.0"/>
+                </Node>
+                <Node id="17" score="0" recordCount="11.0">
+                  <SimplePredicate field="BMI" operator="greaterThan" value="-0.8132995918420749"/>
+                  <ScoreDistribution value="0" recordCount="11.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+              </Node>
+            </Node>
+            <Node id="22" score="0" recordCount="71.0">
+              <SimplePredicate field="Age" operator="greaterThan" value="0.6268173772639571"/>
+              <ScoreDistribution value="0" recordCount="41.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="30.0"/>
+              <Node id="24" score="1" recordCount="43.0">
+                <SimplePredicate field="Physical_Activity_Moderate" operator="equal" value="True"/>
+                <ScoreDistribution value="0" recordCount="13.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="30.0"/>
+                <Node id="28" score="0" recordCount="11.0">
+                  <SimplePredicate field="AQI" operator="lessOrEqual" value="0.2558779660049727"/>
+                  <ScoreDistribution value="0" recordCount="10.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="1.0"/>
+                </Node>
+                <Node id="32" score="1" recordCount="32.0">
+                  <SimplePredicate field="AQI" operator="greaterThan" value="0.2558779660049727"/>
+                  <ScoreDistribution value="0" recordCount="3.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="29.0"/>
+                  <Node id="33" score="0" recordCount="2.0">
+                    <SimplePredicate field="Diet_Type_Vegan" operator="equal" value="True"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                  <Node id="34" score="1" recordCount="30.0">
+                    <SimplePredicate field="Diet_Type_Vegan" operator="equal" value="False"/>
+                    <ScoreDistribution value="0" recordCount="1.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="29.0"/>
+                  </Node>
+                </Node>
+              </Node>
+              <Node id="41" score="0" recordCount="28.0">
+                <SimplePredicate field="Physical_Activity_Moderate" operator="equal" value="False"/>
+                <ScoreDistribution value="0" recordCount="28.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+            </Node>
+          </Node>
+          <Node id="43" score="1" recordCount="172.0">
+            <SimplePredicate field="Temperature" operator="greaterThan" value="-1.1341432191758871"/>
+            <ScoreDistribution value="0" recordCount="50.0"/>
+            <ScoreDistribution value="2" recordCount="0.0"/>
+            <ScoreDistribution value="1" recordCount="122.0"/>
+            <Node id="49" score="0" recordCount="22.0">
+              <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="-0.5637166887283005"/>
+              <ScoreDistribution value="0" recordCount="22.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="0.0"/>
+            </Node>
+            <Node id="50" score="1" recordCount="150.0">
+              <SimplePredicate field="Heart_Rate" operator="greaterThan" value="-0.5637166887283005"/>
+              <ScoreDistribution value="0" recordCount="28.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="122.0"/>
+              <Node id="54" score="1" recordCount="139.0">
+                <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="1.1747449187115686"/>
+                <ScoreDistribution value="0" recordCount="17.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="122.0"/>
+                <Node id="58" score="0" recordCount="16.0">
+                  <SimplePredicate field="Humidity" operator="lessOrEqual" value="-0.3946562668578065"/>
+                  <ScoreDistribution value="0" recordCount="10.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="6.0"/>
+                  <Node id="59" score="1" recordCount="8.0">
+                    <SimplePredicate field="Age" operator="lessOrEqual" value="-0.5959330926869048"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="6.0"/>
+                    <Node id="60" score="0" recordCount="2.0">
+                      <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="False"/>
+                      <ScoreDistribution value="0" recordCount="2.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                    <Node id="61" score="1" recordCount="6.0">
+                      <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="True"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="6.0"/>
+                    </Node>
+                  </Node>
+                  <Node id="62" score="0" recordCount="8.0">
+                    <SimplePredicate field="Age" operator="greaterThan" value="-0.5959330926869048"/>
+                    <ScoreDistribution value="0" recordCount="8.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+                <Node id="63" score="1" recordCount="123.0">
+                  <SimplePredicate field="Humidity" operator="greaterThan" value="-0.3946562668578065"/>
+                  <ScoreDistribution value="0" recordCount="7.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="116.0"/>
+                  <Node id="65" score="1" recordCount="121.0">
+                    <SimplePredicate field="Humidity" operator="lessOrEqual" value="1.368855547550339"/>
+                    <ScoreDistribution value="0" recordCount="5.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="116.0"/>
+                    <Node id="73" score="1" recordCount="11.0">
+                      <SimplePredicate field="AQI" operator="lessOrEqual" value="-0.6987487570621217"/>
+                      <ScoreDistribution value="0" recordCount="3.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="8.0"/>
+                      <Node id="76" score="1" recordCount="8.0">
+                        <SimplePredicate field="Diet_Type_Vegan" operator="equal" value="True"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="8.0"/>
+                      </Node>
+                      <Node id="77" score="0" recordCount="3.0">
+                        <SimplePredicate field="Diet_Type_Vegan" operator="equal" value="False"/>
+                        <ScoreDistribution value="0" recordCount="3.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="0.0"/>
+                      </Node>
+                    </Node>
+                    <Node id="78" score="1" recordCount="110.0">
+                      <SimplePredicate field="AQI" operator="greaterThan" value="-0.6987487570621217"/>
+                      <ScoreDistribution value="0" recordCount="2.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="108.0"/>
+                    </Node>
+                  </Node>
+                  <Node id="83" score="0" recordCount="2.0">
+                    <SimplePredicate field="Humidity" operator="greaterThan" value="1.368855547550339"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+              </Node>
+              <Node id="84" score="0" recordCount="11.0">
+                <SimplePredicate field="Heart_Rate" operator="greaterThan" value="1.1747449187115686"/>
+                <ScoreDistribution value="0" recordCount="11.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+            </Node>
+          </Node>
+        </Node>
+        <Node id="86" score="2" recordCount="646.0">
+          <SimplePredicate field="Temperature" operator="greaterThan" value="-0.7249261571714307"/>
+          <ScoreDistribution value="0" recordCount="0.0"/>
+          <ScoreDistribution value="2" recordCount="610.0"/>
+          <ScoreDistribution value="1" recordCount="36.0"/>
+          <Node id="95" score="2" recordCount="622.0">
+            <SimplePredicate field="Age" operator="lessOrEqual" value="1.5918709013338552"/>
+            <ScoreDistribution value="0" recordCount="0.0"/>
+            <ScoreDistribution value="2" recordCount="597.0"/>
+            <ScoreDistribution value="1" recordCount="25.0"/>
+            <Node id="115" score="2" recordCount="13.0">
+              <SimplePredicate field="AQI" operator="lessOrEqual" value="-1.5707717666847256"/>
+              <ScoreDistribution value="0" recordCount="0.0"/>
+              <ScoreDistribution value="2" recordCount="8.0"/>
+              <ScoreDistribution value="1" recordCount="5.0"/>
+              <Node id="116" score="2" recordCount="8.0">
+                <SimplePredicate field="AQI" operator="lessOrEqual" value="-1.6034819879946662"/>
+                <ScoreDistribution value="0" recordCount="0.0"/>
+                <ScoreDistribution value="2" recordCount="8.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+              <Node id="117" score="1" recordCount="5.0">
+                <SimplePredicate field="AQI" operator="greaterThan" value="-1.6034819879946662"/>
+                <ScoreDistribution value="0" recordCount="0.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="5.0"/>
+              </Node>
+            </Node>
+            <Node id="124" score="2" recordCount="609.0">
+              <SimplePredicate field="AQI" operator="greaterThan" value="-1.5707717666847256"/>
+              <ScoreDistribution value="0" recordCount="0.0"/>
+              <ScoreDistribution value="2" recordCount="589.0"/>
+              <ScoreDistribution value="1" recordCount="20.0"/>
+              <Node id="136" score="2" recordCount="335.0">
+                <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="0.387018135760946"/>
+                <ScoreDistribution value="0" recordCount="0.0"/>
+                <ScoreDistribution value="2" recordCount="331.0"/>
+                <ScoreDistribution value="1" recordCount="4.0"/>
+                <Node id="142" score="2" recordCount="316.0">
+                  <SimplePredicate field="Age" operator="lessOrEqual" value="1.3818599363326993"/>
+                  <ScoreDistribution value="0" recordCount="0.0"/>
+                  <ScoreDistribution value="2" recordCount="314.0"/>
+                  <ScoreDistribution value="1" recordCount="2.0"/>
+                </Node>
+                <Node id="153" score="2" recordCount="19.0">
+                  <SimplePredicate field="Age" operator="greaterThan" value="1.3818599363326993"/>
+                  <ScoreDistribution value="0" recordCount="0.0"/>
+                  <ScoreDistribution value="2" recordCount="17.0"/>
+                  <ScoreDistribution value="1" recordCount="2.0"/>
+                  <Node id="155" score="1" recordCount="2.0">
+                    <SimplePredicate field="Age" operator="lessOrEqual" value="1.394517873534131"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="2.0"/>
+                  </Node>
+                  <Node id="156" score="2" recordCount="17.0">
+                    <SimplePredicate field="Age" operator="greaterThan" value="1.394517873534131"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="17.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+              </Node>
+              <Node id="157" score="2" recordCount="274.0">
+                <SimplePredicate field="Heart_Rate" operator="greaterThan" value="0.387018135760946"/>
+                <ScoreDistribution value="0" recordCount="0.0"/>
+                <ScoreDistribution value="2" recordCount="258.0"/>
+                <ScoreDistribution value="1" recordCount="16.0"/>
+                <Node id="164" score="2" recordCount="97.0">
+                  <SimplePredicate field="Smoking_History_Yes" operator="equal" value="False"/>
+                  <ScoreDistribution value="0" recordCount="0.0"/>
+                  <ScoreDistribution value="2" recordCount="84.0"/>
+                  <ScoreDistribution value="1" recordCount="13.0"/>
+                  <Node id="167" score="2" recordCount="67.0">
+                    <SimplePredicate field="BMI" operator="lessOrEqual" value="0.5123412484932335"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="65.0"/>
+                    <ScoreDistribution value="1" recordCount="2.0"/>
+                    <Node id="172" score="1" recordCount="3.0">
+                      <SimplePredicate field="Age" operator="lessOrEqual" value="-0.9270235772503728"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="1.0"/>
+                      <ScoreDistribution value="1" recordCount="2.0"/>
+                    </Node>
+                    <Node id="173" score="2" recordCount="64.0">
+                      <SimplePredicate field="Age" operator="greaterThan" value="-0.9270235772503728"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="64.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                  </Node>
+                  <Node id="174" score="2" recordCount="30.0">
+                    <SimplePredicate field="BMI" operator="greaterThan" value="0.5123412484932335"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="19.0"/>
+                    <ScoreDistribution value="1" recordCount="11.0"/>
+                    <Node id="177" score="1" recordCount="17.0">
+                      <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="1.08971895556726"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="6.0"/>
+                      <ScoreDistribution value="1" recordCount="11.0"/>
+                      <Node id="180" score="2" recordCount="4.0">
+                        <SimplePredicate field="Fatigue_Yes" operator="equal" value="False"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="4.0"/>
+                        <ScoreDistribution value="1" recordCount="0.0"/>
+                      </Node>
+                      <Node id="181" score="1" recordCount="13.0">
+                        <SimplePredicate field="Fatigue_Yes" operator="equal" value="True"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="2.0"/>
+                        <ScoreDistribution value="1" recordCount="11.0"/>
+                        <Node id="183" score="2" recordCount="4.0">
+                          <SimplePredicate field="Age" operator="lessOrEqual" value="0.2710369327955332"/>
+                          <ScoreDistribution value="0" recordCount="0.0"/>
+                          <ScoreDistribution value="2" recordCount="2.0"/>
+                          <ScoreDistribution value="1" recordCount="2.0"/>
+                          <Node id="184" score="1" recordCount="2.0">
+                            <SimplePredicate field="Gender_Male" operator="equal" value="False"/>
+                            <ScoreDistribution value="0" recordCount="0.0"/>
+                            <ScoreDistribution value="2" recordCount="0.0"/>
+                            <ScoreDistribution value="1" recordCount="2.0"/>
+                          </Node>
+                          <Node id="185" score="2" recordCount="2.0">
+                            <SimplePredicate field="Gender_Male" operator="equal" value="True"/>
+                            <ScoreDistribution value="0" recordCount="0.0"/>
+                            <ScoreDistribution value="2" recordCount="2.0"/>
+                            <ScoreDistribution value="1" recordCount="0.0"/>
+                          </Node>
+                        </Node>
+                        <Node id="186" score="1" recordCount="9.0">
+                          <SimplePredicate field="Age" operator="greaterThan" value="0.2710369327955332"/>
+                          <ScoreDistribution value="0" recordCount="0.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="9.0"/>
+                        </Node>
+                      </Node>
+                    </Node>
+                    <Node id="187" score="2" recordCount="13.0">
+                      <SimplePredicate field="Heart_Rate" operator="greaterThan" value="1.08971895556726"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="13.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                  </Node>
+                </Node>
+                <Node id="188" score="2" recordCount="177.0">
+                  <SimplePredicate field="Smoking_History_Yes" operator="equal" value="True"/>
+                  <ScoreDistribution value="0" recordCount="0.0"/>
+                  <ScoreDistribution value="2" recordCount="174.0"/>
+                  <ScoreDistribution value="1" recordCount="3.0"/>
+                  <Node id="189" score="2" recordCount="2.0">
+                    <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="0.392662140484406"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="1.0"/>
+                    <ScoreDistribution value="1" recordCount="1.0"/>
+                  </Node>
+                  <Node id="190" score="2" recordCount="175.0">
+                    <SimplePredicate field="Heart_Rate" operator="greaterThan" value="0.392662140484406"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="173.0"/>
+                    <ScoreDistribution value="1" recordCount="2.0"/>
+                    <Node id="193" score="2" recordCount="162.0">
+                      <SimplePredicate field="Temperature" operator="lessOrEqual" value="-0.10721461832819859"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="162.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                    <Node id="194" score="2" recordCount="13.0">
+                      <SimplePredicate field="Temperature" operator="greaterThan" value="-0.10721461832819859"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="11.0"/>
+                      <ScoreDistribution value="1" recordCount="2.0"/>
+                      <Node id="195" score="1" recordCount="2.0">
+                        <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="0.6388370849323408"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="2.0"/>
+                      </Node>
+                      <Node id="196" score="2" recordCount="11.0">
+                        <SimplePredicate field="Heart_Rate" operator="greaterThan" value="0.6388370849323408"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="11.0"/>
+                        <ScoreDistribution value="1" recordCount="0.0"/>
+                      </Node>
+                    </Node>
+                  </Node>
+                </Node>
+              </Node>
+            </Node>
+          </Node>
+          <Node id="90" score="2" recordCount="24.0">
+            <SimplePredicate field="Age" operator="greaterThan" value="1.5918709013338552"/>
+            <ScoreDistribution value="0" recordCount="0.0"/>
+            <ScoreDistribution value="2" recordCount="13.0"/>
+            <ScoreDistribution value="1" recordCount="11.0"/>
+            <Node id="91" score="1" recordCount="13.0">
+              <SimplePredicate field="Physical_Activity_Moderate" operator="equal" value="True"/>
+              <ScoreDistribution value="0" recordCount="0.0"/>
+              <ScoreDistribution value="2" recordCount="2.0"/>
+              <ScoreDistribution value="1" recordCount="11.0"/>
+              <Node id="92" score="1" recordCount="11.0">
+                <SimplePredicate field="Diet_Type_Vegetarian" operator="equal" value="False"/>
+                <ScoreDistribution value="0" recordCount="0.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="11.0"/>
+              </Node>
+              <Node id="93" score="2" recordCount="2.0">
+                <SimplePredicate field="Diet_Type_Vegetarian" operator="equal" value="True"/>
+                <ScoreDistribution value="0" recordCount="0.0"/>
+                <ScoreDistribution value="2" recordCount="2.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+            </Node>
+            <Node id="94" score="2" recordCount="11.0">
+              <SimplePredicate field="Physical_Activity_Moderate" operator="equal" value="False"/>
+              <ScoreDistribution value="0" recordCount="0.0"/>
+              <ScoreDistribution value="2" recordCount="11.0"/>
+              <ScoreDistribution value="1" recordCount="0.0"/>
+            </Node>
+          </Node>
+        </Node>
+      </Node>
+      <Node id="2" score="1" recordCount="821.0">
+        <SimplePredicate field="Temperature" operator="greaterThan" value="-0.08378055659147282"/>
+        <ScoreDistribution value="0" recordCount="402.0"/>
+        <ScoreDistribution value="2" recordCount="0.0"/>
+        <ScoreDistribution value="1" recordCount="419.0"/>
+        <Node id="3" score="0" recordCount="259.0">
+          <SimplePredicate field="Headache_Yes" operator="equal" value="False"/>
+          <ScoreDistribution value="0" recordCount="199.0"/>
+          <ScoreDistribution value="2" recordCount="0.0"/>
+          <ScoreDistribution value="1" recordCount="60.0"/>
+          <Node id="5" score="0" recordCount="97.0">
+            <SimplePredicate field="Age" operator="lessOrEqual" value="-0.7075984869764185"/>
+            <ScoreDistribution value="0" recordCount="54.0"/>
+            <ScoreDistribution value="2" recordCount="0.0"/>
+            <ScoreDistribution value="1" recordCount="43.0"/>
+            <Node id="6" score="1" recordCount="70.0">
+              <SimplePredicate field="Alcohol_Consumption_Yes" operator="equal" value="True"/>
+              <ScoreDistribution value="0" recordCount="28.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="42.0"/>
+              <Node id="8" score="0" recordCount="12.0">
+                <SimplePredicate field="AQI" operator="lessOrEqual" value="-0.4853257032857596"/>
+                <ScoreDistribution value="0" recordCount="12.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+              <Node id="9" score="1" recordCount="58.0">
+                <SimplePredicate field="AQI" operator="greaterThan" value="-0.4853257032857596"/>
+                <ScoreDistribution value="0" recordCount="16.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="42.0"/>
+                <Node id="10" score="1" recordCount="50.0">
+                  <SimplePredicate field="Humidity" operator="lessOrEqual" value="0.8771642041652052"/>
+                  <ScoreDistribution value="0" recordCount="8.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="42.0"/>
+                  <Node id="12" score="1" recordCount="48.0">
+                    <SimplePredicate field="AQI" operator="lessOrEqual" value="1.4007187791221414"/>
+                    <ScoreDistribution value="0" recordCount="6.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="42.0"/>
+                    <Node id="15" score="0" recordCount="6.0">
+                      <SimplePredicate field="Gender_Male" operator="equal" value="False"/>
+                      <ScoreDistribution value="0" recordCount="3.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="3.0"/>
+                      <Node id="18" score="0" recordCount="2.0">
+                        <SimplePredicate field="Diet_Type_Vegetarian" operator="equal" value="False"/>
+                        <ScoreDistribution value="0" recordCount="2.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="0.0"/>
+                      </Node>
+                      <Node id="19" score="1" recordCount="4.0">
+                        <SimplePredicate field="Diet_Type_Vegetarian" operator="equal" value="True"/>
+                        <ScoreDistribution value="0" recordCount="1.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="3.0"/>
+                      </Node>
+                    </Node>
+                    <Node id="23" score="1" recordCount="42.0">
+                      <SimplePredicate field="Gender_Male" operator="equal" value="True"/>
+                      <ScoreDistribution value="0" recordCount="3.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="39.0"/>
+                      <Node id="25" score="1" recordCount="6.0">
+                        <SimplePredicate field="AQI" operator="lessOrEqual" value="-0.33287178473805457"/>
+                        <ScoreDistribution value="0" recordCount="2.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="4.0"/>
+                        <Node id="26" score="0" recordCount="2.0">
+                          <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="0.22400800972572865"/>
+                          <ScoreDistribution value="0" recordCount="2.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="0.0"/>
+                        </Node>
+                        <Node id="27" score="1" recordCount="4.0">
+                          <SimplePredicate field="Heart_Rate" operator="greaterThan" value="0.22400800972572865"/>
+                          <ScoreDistribution value="0" recordCount="0.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="4.0"/>
+                        </Node>
+                      </Node>
+                      <Node id="29" score="1" recordCount="36.0">
+                        <SimplePredicate field="AQI" operator="greaterThan" value="-0.33287178473805457"/>
+                        <ScoreDistribution value="0" recordCount="1.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="35.0"/>
+                      </Node>
+                    </Node>
+                  </Node>
+                  <Node id="42" score="0" recordCount="2.0">
+                    <SimplePredicate field="AQI" operator="greaterThan" value="1.4007187791221414"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+                <Node id="44" score="0" recordCount="8.0">
+                  <SimplePredicate field="Humidity" operator="greaterThan" value="0.8771642041652052"/>
+                  <ScoreDistribution value="0" recordCount="8.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+              </Node>
+            </Node>
+            <Node id="45" score="0" recordCount="27.0">
+              <SimplePredicate field="Alcohol_Consumption_Yes" operator="equal" value="False"/>
+              <ScoreDistribution value="0" recordCount="26.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="1.0"/>
+            </Node>
+          </Node>
+          <Node id="48" score="0" recordCount="162.0">
+            <SimplePredicate field="Age" operator="greaterThan" value="-0.7075984869764185"/>
+            <ScoreDistribution value="0" recordCount="145.0"/>
+            <ScoreDistribution value="2" recordCount="0.0"/>
+            <ScoreDistribution value="1" recordCount="17.0"/>
+            <Node id="51" score="0" recordCount="14.0">
+              <SimplePredicate field="Temperature" operator="lessOrEqual" value="0.05446370039177945"/>
+              <ScoreDistribution value="0" recordCount="7.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="7.0"/>
+              <Node id="52" score="0" recordCount="6.0">
+                <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="False"/>
+                <ScoreDistribution value="0" recordCount="6.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+              <Node id="53" score="1" recordCount="8.0">
+                <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="True"/>
+                <ScoreDistribution value="0" recordCount="1.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="7.0"/>
+              </Node>
+            </Node>
+            <Node id="57" score="0" recordCount="148.0">
+              <SimplePredicate field="Temperature" operator="greaterThan" value="0.05446370039177945"/>
+              <ScoreDistribution value="0" recordCount="138.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="10.0"/>
+              <Node id="64" score="0" recordCount="132.0">
+                <SimplePredicate field="AQI" operator="lessOrEqual" value="1.3799502199467741"/>
+                <ScoreDistribution value="0" recordCount="127.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="5.0"/>
+                <Node id="66" score="0" recordCount="24.0">
+                  <SimplePredicate field="BMI" operator="lessOrEqual" value="-1.2030132430475615"/>
+                  <ScoreDistribution value="0" recordCount="19.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="5.0"/>
+                  <Node id="67" score="1" recordCount="8.0">
+                    <SimplePredicate field="Allergies_Yes" operator="equal" value="True"/>
+                    <ScoreDistribution value="0" recordCount="3.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="5.0"/>
+                    <Node id="68" score="1" recordCount="5.0">
+                      <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="-0.3516017396282478"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="5.0"/>
+                    </Node>
+                    <Node id="69" score="0" recordCount="3.0">
+                      <SimplePredicate field="Heart_Rate" operator="greaterThan" value="-0.3516017396282478"/>
+                      <ScoreDistribution value="0" recordCount="3.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                  </Node>
+                  <Node id="70" score="0" recordCount="16.0">
+                    <SimplePredicate field="Allergies_Yes" operator="equal" value="False"/>
+                    <ScoreDistribution value="0" recordCount="16.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+                <Node id="71" score="0" recordCount="108.0">
+                  <SimplePredicate field="BMI" operator="greaterThan" value="-1.2030132430475615"/>
+                  <ScoreDistribution value="0" recordCount="108.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+              </Node>
+              <Node id="72" score="0" recordCount="16.0">
+                <SimplePredicate field="AQI" operator="greaterThan" value="1.3799502199467741"/>
+                <ScoreDistribution value="0" recordCount="11.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="5.0"/>
+                <Node id="74" score="1" recordCount="5.0">
+                  <SimplePredicate field="Age" operator="lessOrEqual" value="-0.20639612199283003"/>
+                  <ScoreDistribution value="0" recordCount="0.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="5.0"/>
+                </Node>
+                <Node id="75" score="0" recordCount="11.0">
+                  <SimplePredicate field="Age" operator="greaterThan" value="-0.20639612199283003"/>
+                  <ScoreDistribution value="0" recordCount="11.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+              </Node>
+            </Node>
+          </Node>
+        </Node>
+        <Node id="85" score="1" recordCount="562.0">
+          <SimplePredicate field="Headache_Yes" operator="equal" value="True"/>
+          <ScoreDistribution value="0" recordCount="203.0"/>
+          <ScoreDistribution value="2" recordCount="0.0"/>
+          <ScoreDistribution value="1" recordCount="359.0"/>
+          <Node id="87" score="0" recordCount="249.0">
+            <SimplePredicate field="Diet_Type_Vegetarian" operator="equal" value="False"/>
+            <ScoreDistribution value="0" recordCount="137.0"/>
+            <ScoreDistribution value="2" recordCount="0.0"/>
+            <ScoreDistribution value="1" recordCount="112.0"/>
+            <Node id="88" score="0" recordCount="46.0">
+              <SimplePredicate field="AQI" operator="lessOrEqual" value="-0.5604059704300388"/>
+              <ScoreDistribution value="0" recordCount="46.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="0.0"/>
+            </Node>
+            <Node id="89" score="1" recordCount="203.0">
+              <SimplePredicate field="AQI" operator="greaterThan" value="-0.5604059704300388"/>
+              <ScoreDistribution value="0" recordCount="91.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="112.0"/>
+              <Node id="96" score="0" recordCount="83.0">
+                <SimplePredicate field="Physical_Activity_Sedentary" operator="equal" value="False"/>
+                <ScoreDistribution value="0" recordCount="59.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="24.0"/>
+                <Node id="97" score="1" recordCount="33.0">
+                  <SimplePredicate field="Age" operator="lessOrEqual" value="-1.1487805978726078"/>
+                  <ScoreDistribution value="0" recordCount="13.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="20.0"/>
+                  <Node id="98" score="0" recordCount="10.0">
+                    <SimplePredicate field="Age" operator="lessOrEqual" value="-1.4086462338413455"/>
+                    <ScoreDistribution value="0" recordCount="10.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                  <Node id="99" score="1" recordCount="23.0">
+                    <SimplePredicate field="Age" operator="greaterThan" value="-1.4086462338413455"/>
+                    <ScoreDistribution value="0" recordCount="3.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="20.0"/>
+                    <Node id="100" score="1" recordCount="21.0">
+                      <SimplePredicate field="Chronic_Conditions_Yes" operator="equal" value="False"/>
+                      <ScoreDistribution value="0" recordCount="1.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="20.0"/>
+                    </Node>
+                    <Node id="103" score="0" recordCount="2.0">
+                      <SimplePredicate field="Chronic_Conditions_Yes" operator="equal" value="True"/>
+                      <ScoreDistribution value="0" recordCount="2.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                  </Node>
+                </Node>
+                <Node id="104" score="0" recordCount="50.0">
+                  <SimplePredicate field="Age" operator="greaterThan" value="-1.1487805978726078"/>
+                  <ScoreDistribution value="0" recordCount="46.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="4.0"/>
+                  <Node id="105" score="0" recordCount="28.0">
+                    <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="False"/>
+                    <ScoreDistribution value="0" recordCount="28.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                  <Node id="106" score="0" recordCount="22.0">
+                    <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="True"/>
+                    <ScoreDistribution value="0" recordCount="18.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="4.0"/>
+                    <Node id="107" score="0" recordCount="10.0">
+                      <SimplePredicate field="Physical_Activity_Moderate" operator="equal" value="True"/>
+                      <ScoreDistribution value="0" recordCount="6.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="4.0"/>
+                      <Node id="108" score="1" recordCount="3.0">
+                        <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="0.004948886369627009"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="3.0"/>
+                      </Node>
+                      <Node id="109" score="0" recordCount="7.0">
+                        <SimplePredicate field="Heart_Rate" operator="greaterThan" value="0.004948886369627009"/>
+                        <ScoreDistribution value="0" recordCount="6.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="1.0"/>
+                      </Node>
+                    </Node>
+                    <Node id="112" score="0" recordCount="12.0">
+                      <SimplePredicate field="Physical_Activity_Moderate" operator="equal" value="False"/>
+                      <ScoreDistribution value="0" recordCount="12.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                  </Node>
+                </Node>
+              </Node>
+              <Node id="113" score="1" recordCount="120.0">
+                <SimplePredicate field="Physical_Activity_Sedentary" operator="equal" value="True"/>
+                <ScoreDistribution value="0" recordCount="32.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="88.0"/>
+                <Node id="114" score="1" recordCount="112.0">
+                  <SimplePredicate field="BMI" operator="lessOrEqual" value="0.8677488351360658"/>
+                  <ScoreDistribution value="0" recordCount="24.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="88.0"/>
+                  <Node id="118" score="0" recordCount="9.0">
+                    <SimplePredicate field="BMI" operator="lessOrEqual" value="-0.72937794279727"/>
+                    <ScoreDistribution value="0" recordCount="8.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="1.0"/>
+                  </Node>
+                  <Node id="121" score="1" recordCount="103.0">
+                    <SimplePredicate field="BMI" operator="greaterThan" value="-0.72937794279727"/>
+                    <ScoreDistribution value="0" recordCount="16.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="87.0"/>
+                    <Node id="122" score="1" recordCount="99.0">
+                      <SimplePredicate field="Age" operator="lessOrEqual" value="1.2941582097192406"/>
+                      <ScoreDistribution value="0" recordCount="12.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="87.0"/>
+                      <Node id="123" score="1" recordCount="94.0">
+                        <SimplePredicate field="Temperature" operator="lessOrEqual" value="1.4934560023741268"/>
+                        <ScoreDistribution value="0" recordCount="8.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="86.0"/>
+                        <Node id="125" score="1" recordCount="92.0">
+                          <SimplePredicate field="Humidity" operator="lessOrEqual" value="1.4551719585175986"/>
+                          <ScoreDistribution value="0" recordCount="6.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="86.0"/>
+                          <Node id="126" score="1" recordCount="89.0">
+                            <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="1.3353704112936668"/>
+                            <ScoreDistribution value="0" recordCount="4.0"/>
+                            <ScoreDistribution value="2" recordCount="0.0"/>
+                            <ScoreDistribution value="1" recordCount="85.0"/>
+                            <Node id="127" score="0" recordCount="3.0">
+                              <SimplePredicate field="Temperature" operator="lessOrEqual" value="0.14258276177382265"/>
+                              <ScoreDistribution value="0" recordCount="2.0"/>
+                              <ScoreDistribution value="2" recordCount="0.0"/>
+                              <ScoreDistribution value="1" recordCount="1.0"/>
+                            </Node>
+                            <Node id="128" score="1" recordCount="86.0">
+                              <SimplePredicate field="Temperature" operator="greaterThan" value="0.14258276177382265"/>
+                              <ScoreDistribution value="0" recordCount="2.0"/>
+                              <ScoreDistribution value="2" recordCount="0.0"/>
+                              <ScoreDistribution value="1" recordCount="84.0"/>
+                              <Node id="129" score="1" recordCount="65.0">
+                                <SimplePredicate field="Diet_Type_Vegan" operator="equal" value="True"/>
+                                <ScoreDistribution value="0" recordCount="0.0"/>
+                                <ScoreDistribution value="2" recordCount="0.0"/>
+                                <ScoreDistribution value="1" recordCount="65.0"/>
+                              </Node>
+                              <Node id="130" score="1" recordCount="21.0">
+                                <SimplePredicate field="Diet_Type_Vegan" operator="equal" value="False"/>
+                                <ScoreDistribution value="0" recordCount="2.0"/>
+                                <ScoreDistribution value="2" recordCount="0.0"/>
+                                <ScoreDistribution value="1" recordCount="19.0"/>
+                                <Node id="131" score="1" recordCount="19.0">
+                                  <SimplePredicate field="Gender_Male" operator="equal" value="False"/>
+                                  <ScoreDistribution value="0" recordCount="0.0"/>
+                                  <ScoreDistribution value="2" recordCount="0.0"/>
+                                  <ScoreDistribution value="1" recordCount="19.0"/>
+                                </Node>
+                                <Node id="132" score="0" recordCount="2.0">
+                                  <SimplePredicate field="Gender_Male" operator="equal" value="True"/>
+                                  <ScoreDistribution value="0" recordCount="2.0"/>
+                                  <ScoreDistribution value="2" recordCount="0.0"/>
+                                  <ScoreDistribution value="1" recordCount="0.0"/>
+                                </Node>
+                              </Node>
+                            </Node>
+                          </Node>
+                          <Node id="133" score="0" recordCount="3.0">
+                            <SimplePredicate field="Heart_Rate" operator="greaterThan" value="1.3353704112936668"/>
+                            <ScoreDistribution value="0" recordCount="2.0"/>
+                            <ScoreDistribution value="2" recordCount="0.0"/>
+                            <ScoreDistribution value="1" recordCount="1.0"/>
+                          </Node>
+                        </Node>
+                        <Node id="134" score="0" recordCount="2.0">
+                          <SimplePredicate field="Humidity" operator="greaterThan" value="1.4551719585175986"/>
+                          <ScoreDistribution value="0" recordCount="2.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="0.0"/>
+                        </Node>
+                      </Node>
+                      <Node id="135" score="0" recordCount="5.0">
+                        <SimplePredicate field="Temperature" operator="greaterThan" value="1.4934560023741268"/>
+                        <ScoreDistribution value="0" recordCount="4.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="1.0"/>
+                      </Node>
+                    </Node>
+                    <Node id="139" score="0" recordCount="4.0">
+                      <SimplePredicate field="Age" operator="greaterThan" value="1.2941582097192406"/>
+                      <ScoreDistribution value="0" recordCount="4.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                  </Node>
+                </Node>
+                <Node id="140" score="0" recordCount="8.0">
+                  <SimplePredicate field="BMI" operator="greaterThan" value="0.8677488351360658"/>
+                  <ScoreDistribution value="0" recordCount="8.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+              </Node>
+            </Node>
+          </Node>
+          <Node id="141" score="1" recordCount="313.0">
+            <SimplePredicate field="Diet_Type_Vegetarian" operator="equal" value="True"/>
+            <ScoreDistribution value="0" recordCount="66.0"/>
+            <ScoreDistribution value="2" recordCount="0.0"/>
+            <ScoreDistribution value="1" recordCount="247.0"/>
+            <Node id="145" score="1" recordCount="106.0">
+              <SimplePredicate field="Age" operator="lessOrEqual" value="-0.03416624291777764"/>
+              <ScoreDistribution value="0" recordCount="44.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="62.0"/>
+              <Node id="149" score="1" recordCount="74.0">
+                <SimplePredicate field="Body_Ache_Yes" operator="equal" value="True"/>
+                <ScoreDistribution value="0" recordCount="16.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="58.0"/>
+                <Node id="154" score="1" recordCount="65.0">
+                  <SimplePredicate field="Heart_Rate" operator="lessOrEqual" value="0.40475780069168155"/>
+                  <ScoreDistribution value="0" recordCount="7.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="58.0"/>
+                  <Node id="158" score="1" recordCount="63.0">
+                    <SimplePredicate field="AQI" operator="lessOrEqual" value="1.4805786719300928"/>
+                    <ScoreDistribution value="0" recordCount="5.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="58.0"/>
+                    <Node id="159" score="0" recordCount="2.0">
+                      <SimplePredicate field="AQI" operator="lessOrEqual" value="-0.8106026158027333"/>
+                      <ScoreDistribution value="0" recordCount="2.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                    <Node id="160" score="1" recordCount="61.0">
+                      <SimplePredicate field="AQI" operator="greaterThan" value="-0.8106026158027333"/>
+                      <ScoreDistribution value="0" recordCount="3.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="58.0"/>
+                      <Node id="161" score="0" recordCount="2.0">
+                        <SimplePredicate field="Humidity" operator="lessOrEqual" value="-1.6043605105974497"/>
+                        <ScoreDistribution value="0" recordCount="1.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="1.0"/>
+                      </Node>
+                      <Node id="162" score="1" recordCount="59.0">
+                        <SimplePredicate field="Humidity" operator="greaterThan" value="-1.6043605105974497"/>
+                        <ScoreDistribution value="0" recordCount="2.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="57.0"/>
+                        <Node id="163" score="1" recordCount="18.0">
+                          <SimplePredicate field="Gender_Male" operator="equal" value="False"/>
+                          <ScoreDistribution value="0" recordCount="2.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="16.0"/>
+                          <Node id="165" score="0" recordCount="2.0">
+                            <SimplePredicate field="Smoking_History_Yes" operator="equal" value="False"/>
+                            <ScoreDistribution value="0" recordCount="2.0"/>
+                            <ScoreDistribution value="2" recordCount="0.0"/>
+                            <ScoreDistribution value="1" recordCount="0.0"/>
+                          </Node>
+                          <Node id="166" score="1" recordCount="16.0">
+                            <SimplePredicate field="Smoking_History_Yes" operator="equal" value="True"/>
+                            <ScoreDistribution value="0" recordCount="0.0"/>
+                            <ScoreDistribution value="2" recordCount="0.0"/>
+                            <ScoreDistribution value="1" recordCount="16.0"/>
+                          </Node>
+                        </Node>
+                        <Node id="168" score="1" recordCount="41.0">
+                          <SimplePredicate field="Gender_Male" operator="equal" value="True"/>
+                          <ScoreDistribution value="0" recordCount="0.0"/>
+                          <ScoreDistribution value="2" recordCount="0.0"/>
+                          <ScoreDistribution value="1" recordCount="41.0"/>
+                        </Node>
+                      </Node>
+                    </Node>
+                  </Node>
+                  <Node id="169" score="0" recordCount="2.0">
+                    <SimplePredicate field="AQI" operator="greaterThan" value="1.4805786719300928"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+                <Node id="170" score="0" recordCount="9.0">
+                  <SimplePredicate field="Heart_Rate" operator="greaterThan" value="0.40475780069168155"/>
+                  <ScoreDistribution value="0" recordCount="9.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+              </Node>
+              <Node id="171" score="0" recordCount="32.0">
+                <SimplePredicate field="Body_Ache_Yes" operator="equal" value="False"/>
+                <ScoreDistribution value="0" recordCount="28.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="4.0"/>
+                <Node id="175" score="0" recordCount="22.0">
+                  <SimplePredicate field="Humidity" operator="lessOrEqual" value="0.45892780608148265"/>
+                  <ScoreDistribution value="0" recordCount="22.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="0.0"/>
+                </Node>
+                <Node id="176" score="0" recordCount="10.0">
+                  <SimplePredicate field="Humidity" operator="greaterThan" value="0.45892780608148265"/>
+                  <ScoreDistribution value="0" recordCount="6.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="4.0"/>
+                  <Node id="178" score="1" recordCount="4.0">
+                    <SimplePredicate field="BMI" operator="lessOrEqual" value="-0.8741027853182147"/>
+                    <ScoreDistribution value="0" recordCount="0.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="4.0"/>
+                  </Node>
+                  <Node id="179" score="0" recordCount="6.0">
+                    <SimplePredicate field="BMI" operator="greaterThan" value="-0.8741027853182147"/>
+                    <ScoreDistribution value="0" recordCount="6.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="0.0"/>
+                  </Node>
+                </Node>
+              </Node>
+            </Node>
+            <Node id="182" score="1" recordCount="207.0">
+              <SimplePredicate field="Age" operator="greaterThan" value="-0.03416624291777764"/>
+              <ScoreDistribution value="0" recordCount="22.0"/>
+              <ScoreDistribution value="2" recordCount="0.0"/>
+              <ScoreDistribution value="1" recordCount="185.0"/>
+              <Node id="191" score="0" recordCount="3.0">
+                <SimplePredicate field="Humidity" operator="lessOrEqual" value="-1.6741639191589295"/>
+                <ScoreDistribution value="0" recordCount="3.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="0.0"/>
+              </Node>
+              <Node id="192" score="1" recordCount="204.0">
+                <SimplePredicate field="Humidity" operator="greaterThan" value="-1.6741639191589295"/>
+                <ScoreDistribution value="0" recordCount="19.0"/>
+                <ScoreDistribution value="2" recordCount="0.0"/>
+                <ScoreDistribution value="1" recordCount="185.0"/>
+                <Node id="197" score="1" recordCount="62.0">
+                  <SimplePredicate field="Physical_Activity_Sedentary" operator="equal" value="False"/>
+                  <ScoreDistribution value="0" recordCount="15.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="47.0"/>
+                  <Node id="198" score="0" recordCount="8.0">
+                    <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="False"/>
+                    <ScoreDistribution value="0" recordCount="7.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="1.0"/>
+                  </Node>
+                  <Node id="201" score="1" recordCount="54.0">
+                    <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="True"/>
+                    <ScoreDistribution value="0" recordCount="8.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="46.0"/>
+                    <Node id="202" score="0" recordCount="8.0">
+                      <SimplePredicate field="Smoking_History_Yes" operator="equal" value="False"/>
+                      <ScoreDistribution value="0" recordCount="6.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="2.0"/>
+                      <Node id="203" score="0" recordCount="6.0">
+                        <SimplePredicate field="AQI" operator="lessOrEqual" value="0.9508625470545133"/>
+                        <ScoreDistribution value="0" recordCount="6.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="0.0"/>
+                      </Node>
+                      <Node id="204" score="1" recordCount="2.0">
+                        <SimplePredicate field="AQI" operator="greaterThan" value="0.9508625470545133"/>
+                        <ScoreDistribution value="0" recordCount="0.0"/>
+                        <ScoreDistribution value="2" recordCount="0.0"/>
+                        <ScoreDistribution value="1" recordCount="2.0"/>
+                      </Node>
+                    </Node>
+                    <Node id="205" score="1" recordCount="46.0">
+                      <SimplePredicate field="Smoking_History_Yes" operator="equal" value="True"/>
+                      <ScoreDistribution value="0" recordCount="2.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="44.0"/>
+                    </Node>
+                  </Node>
+                </Node>
+                <Node id="212" score="1" recordCount="142.0">
+                  <SimplePredicate field="Physical_Activity_Sedentary" operator="equal" value="True"/>
+                  <ScoreDistribution value="0" recordCount="4.0"/>
+                  <ScoreDistribution value="2" recordCount="0.0"/>
+                  <ScoreDistribution value="1" recordCount="138.0"/>
+                  <Node id="213" score="1" recordCount="7.0">
+                    <SimplePredicate field="AQI" operator="lessOrEqual" value="-1.057780639153259"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="5.0"/>
+                    <Node id="214" score="0" recordCount="2.0">
+                      <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="False"/>
+                      <ScoreDistribution value="0" recordCount="2.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="0.0"/>
+                    </Node>
+                    <Node id="215" score="1" recordCount="5.0">
+                      <SimplePredicate field="Blood_Pressure_Low" operator="equal" value="True"/>
+                      <ScoreDistribution value="0" recordCount="0.0"/>
+                      <ScoreDistribution value="2" recordCount="0.0"/>
+                      <ScoreDistribution value="1" recordCount="5.0"/>
+                    </Node>
+                  </Node>
+                  <Node id="216" score="1" recordCount="135.0">
+                    <SimplePredicate field="AQI" operator="greaterThan" value="-1.057780639153259"/>
+                    <ScoreDistribution value="0" recordCount="2.0"/>
+                    <ScoreDistribution value="2" recordCount="0.0"/>
+                    <ScoreDistribution value="1" recordCount="133.0"/>
+                  </Node>
+                </Node>
+              </Node>
+            </Node>
+          </Node>
+        </Node>
+      </Node>
+    </Node>
+  </TreeModel>
+</PMML>

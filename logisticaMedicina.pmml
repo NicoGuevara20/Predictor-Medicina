@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PMML version="4.2" xmlns="http://www.dmg.org/PMML-4_2">
+  <Header copyright="nicog">
+    <Application name="KNIME" version="5.8.0"/>
+  </Header>
+  <DataDictionary numberOfFields="21">
+    <DataField name="Temperature" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.84388865952023" rightMargin="1.6701208874238447"/>
+    </DataField>
+    <DataField name="Age" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7378339545314165" rightMargin="1.6926486084493269"/>
+    </DataField>
+    <DataField name="BMI" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7235595964330368" rightMargin="1.746749426136797"/>
+    </DataField>
+    <DataField name="Humidity" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7943989226719061" rightMargin="1.7246743508786249"/>
+    </DataField>
+    <DataField name="AQI" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7300505734669058" rightMargin="1.744072384362836"/>
+    </DataField>
+    <DataField name="Heart_Rate" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.709137413868585" rightMargin="1.684701771732258"/>
+    </DataField>
+    <DataField name="Gender_Male" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Headache_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Body_Ache_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Fatigue_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Chronic_Conditions_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Allergies_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Smoking_History_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Alcohol_Consumption_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Physical_Activity_Moderate" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Physical_Activity_Sedentary" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Diet_Type_Vegan" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Diet_Type_Vegetarian" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Blood_Pressure_Low" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Blood_Pressure_Normal" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Recommended_Medication" optype="categorical" dataType="string">
+      <Value value="0"/>
+      <Value value="2"/>
+      <Value value="1"/>
+    </DataField>
+  </DataDictionary>
+  <GeneralRegressionModel modelType="multinomialLogistic" functionName="classification" algorithmName="LogisticRegression" modelName="KNIME Logistic Regression" targetReferenceCategory="1">
+    <MiningSchema>
+      <MiningField name="Temperature" invalidValueTreatment="asIs"/>
+      <MiningField name="Age" invalidValueTreatment="asIs"/>
+      <MiningField name="BMI" invalidValueTreatment="asIs"/>
+      <MiningField name="Humidity" invalidValueTreatment="asIs"/>
+      <MiningField name="AQI" invalidValueTreatment="asIs"/>
+      <MiningField name="Heart_Rate" invalidValueTreatment="asIs"/>
+      <MiningField name="Gender_Male" invalidValueTreatment="asIs"/>
+      <MiningField name="Headache_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Body_Ache_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Fatigue_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Chronic_Conditions_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Allergies_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Smoking_History_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Alcohol_Consumption_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Physical_Activity_Moderate" invalidValueTreatment="asIs"/>
+      <MiningField name="Physical_Activity_Sedentary" invalidValueTreatment="asIs"/>
+      <MiningField name="Diet_Type_Vegan" invalidValueTreatment="asIs"/>
+      <MiningField name="Diet_Type_Vegetarian" invalidValueTreatment="asIs"/>
+      <MiningField name="Blood_Pressure_Low" invalidValueTreatment="asIs"/>
+      <MiningField name="Blood_Pressure_Normal" invalidValueTreatment="asIs"/>
+      <MiningField name="Recommended_Medication" invalidValueTreatment="asIs" usageType="target"/>
+    </MiningSchema>
+    <ParameterList>
+      <Parameter name="p0" label="Intercept"/>
+      <Parameter name="p1" label="Temperature"/>
+      <Parameter name="p2" label="Age"/>
+      <Parameter name="p3" label="BMI"/>
+      <Parameter name="p4" label="Humidity"/>
+      <Parameter name="p5" label="AQI"/>
+      <Parameter name="p6" label="Heart_Rate"/>
+      <Parameter name="p7" label="[Gender_Male=True]"/>
+      <Parameter name="p8" label="[Headache_Yes=True]"/>
+      <Parameter name="p9" label="[Body_Ache_Yes=True]"/>
+      <Parameter name="p10" label="[Fatigue_Yes=True]"/>
+      <Parameter name="p11" label="[Chronic_Conditions_Yes=True]"/>
+      <Parameter name="p12" label="[Allergies_Yes=True]"/>
+      <Parameter name="p13" label="[Smoking_History_Yes=True]"/>
+      <Parameter name="p14" label="[Alcohol_Consumption_Yes=True]"/>
+      <Parameter name="p15" label="[Physical_Activity_Moderate=True]"/>
+      <Parameter name="p16" label="[Physical_Activity_Sedentary=True]"/>
+      <Parameter name="p17" label="[Diet_Type_Vegan=True]"/>
+      <Parameter name="p18" label="[Diet_Type_Vegetarian=True]"/>
+      <Parameter name="p19" label="[Blood_Pressure_Low=True]"/>
+      <Parameter name="p20" label="[Blood_Pressure_Normal=True]"/>
+    </ParameterList>
+    <FactorList>
+      <Predictor name="Gender_Male"/>
+      <Predictor name="Headache_Yes"/>
+      <Predictor name="Body_Ache_Yes"/>
+      <Predictor name="Fatigue_Yes"/>
+      <Predictor name="Chronic_Conditions_Yes"/>
+      <Predictor name="Allergies_Yes"/>
+      <Predictor name="Smoking_History_Yes"/>
+      <Predictor name="Alcohol_Consumption_Yes"/>
+      <Predictor name="Physical_Activity_Moderate"/>
+      <Predictor name="Physical_Activity_Sedentary"/>
+      <Predictor name="Diet_Type_Vegan"/>
+      <Predictor name="Diet_Type_Vegetarian"/>
+      <Predictor name="Blood_Pressure_Low"/>
+      <Predictor name="Blood_Pressure_Normal"/>
+    </FactorList>
+    <CovariateList>
+      <Predictor name="Temperature"/>
+      <Predictor name="Age"/>
+      <Predictor name="BMI"/>
+      <Predictor name="Humidity"/>
+      <Predictor name="AQI"/>
+      <Predictor name="Heart_Rate"/>
+    </CovariateList>
+    <PPMatrix>
+      <PPCell value="1" predictorName="Temperature" parameterName="p1"/>
+      <PPCell value="1" predictorName="Age" parameterName="p2"/>
+      <PPCell value="1" predictorName="BMI" parameterName="p3"/>
+      <PPCell value="1" predictorName="Humidity" parameterName="p4"/>
+      <PPCell value="1" predictorName="AQI" parameterName="p5"/>
+      <PPCell value="1" predictorName="Heart_Rate" parameterName="p6"/>
+      <PPCell value="True" predictorName="Gender_Male" parameterName="p7"/>
+      <PPCell value="True" predictorName="Headache_Yes" parameterName="p8"/>
+      <PPCell value="True" predictorName="Body_Ache_Yes" parameterName="p9"/>
+      <PPCell value="True" predictorName="Fatigue_Yes" parameterName="p10"/>
+      <PPCell value="True" predictorName="Chronic_Conditions_Yes" parameterName="p11"/>
+      <PPCell value="True" predictorName="Allergies_Yes" parameterName="p12"/>
+      <PPCell value="True" predictorName="Smoking_History_Yes" parameterName="p13"/>
+      <PPCell value="True" predictorName="Alcohol_Consumption_Yes" parameterName="p14"/>
+      <PPCell value="True" predictorName="Physical_Activity_Moderate" parameterName="p15"/>
+      <PPCell value="True" predictorName="Physical_Activity_Sedentary" parameterName="p16"/>
+      <PPCell value="True" predictorName="Diet_Type_Vegan" parameterName="p17"/>
+      <PPCell value="True" predictorName="Diet_Type_Vegetarian" parameterName="p18"/>
+      <PPCell value="True" predictorName="Blood_Pressure_Low" parameterName="p19"/>
+      <PPCell value="True" predictorName="Blood_Pressure_Normal" parameterName="p20"/>
+    </PPMatrix>
+    <ParamMatrix>
+      <PCell targetCategory="0" parameterName="p0" beta="8.454765031394482" df="1"/>
+      <PCell targetCategory="2" parameterName="p0" beta="4.541266881361342" df="1"/>
+      <PCell targetCategory="0" parameterName="p1" beta="-0.2952365119127785" df="1"/>
+      <PCell targetCategory="2" parameterName="p1" beta="-1.0280679363340304" df="1"/>
+      <PCell targetCategory="0" parameterName="p2" beta="-0.30339175801709395" df="1"/>
+      <PCell targetCategory="2" parameterName="p2" beta="-0.048360926780062666" df="1"/>
+      <PCell targetCategory="0" parameterName="p3" beta="0.06801041469707153" df="1"/>
+      <PCell targetCategory="2" parameterName="p3" beta="0.3593311881352884" df="1"/>
+      <PCell targetCategory="0" parameterName="p4" beta="-0.2562410444953791" df="1"/>
+      <PCell targetCategory="2" parameterName="p4" beta="-0.3494704578398019" df="1"/>
+      <PCell targetCategory="0" parameterName="p5" beta="-0.6712233733212356" df="1"/>
+      <PCell targetCategory="2" parameterName="p5" beta="-0.48697125873843927" df="1"/>
+      <PCell targetCategory="0" parameterName="p6" beta="-0.16220326612292846" df="1"/>
+      <PCell targetCategory="2" parameterName="p6" beta="-0.1822674081698512" df="1"/>
+      <PCell targetCategory="0" parameterName="p7" beta="-1.0745351844756887" df="1"/>
+      <PCell targetCategory="2" parameterName="p7" beta="-0.8062135409062392" df="1"/>
+      <PCell targetCategory="0" parameterName="p8" beta="-1.0279887088900774" df="1"/>
+      <PCell targetCategory="2" parameterName="p8" beta="-0.9465740219029738" df="1"/>
+      <PCell targetCategory="0" parameterName="p9" beta="-0.7164254921319743" df="1"/>
+      <PCell targetCategory="2" parameterName="p9" beta="0.28821929546475705" df="1"/>
+      <PCell targetCategory="0" parameterName="p10" beta="-1.3807666265097651" df="1"/>
+      <PCell targetCategory="2" parameterName="p10" beta="-0.9711364910243926" df="1"/>
+      <PCell targetCategory="0" parameterName="p11" beta="0.3305518517966569" df="1"/>
+      <PCell targetCategory="2" parameterName="p11" beta="0.8960851748273351" df="1"/>
+      <PCell targetCategory="0" parameterName="p12" beta="-1.0108458573003403" df="1"/>
+      <PCell targetCategory="2" parameterName="p12" beta="-0.4693125842675308" df="1"/>
+      <PCell targetCategory="0" parameterName="p13" beta="-1.1137565848947288" df="1"/>
+      <PCell targetCategory="2" parameterName="p13" beta="-0.4760318596105511" df="1"/>
+      <PCell targetCategory="0" parameterName="p14" beta="-0.37894705390089717" df="1"/>
+      <PCell targetCategory="2" parameterName="p14" beta="-0.12545258004257479" df="1"/>
+      <PCell targetCategory="0" parameterName="p15" beta="-1.600129353020292" df="1"/>
+      <PCell targetCategory="2" parameterName="p15" beta="-0.8140040368678069" df="1"/>
+      <PCell targetCategory="0" parameterName="p16" beta="-2.0133380531255396" df="1"/>
+      <PCell targetCategory="2" parameterName="p16" beta="-0.9784438635310136" df="1"/>
+      <PCell targetCategory="0" parameterName="p17" beta="-0.6894866893670744" df="1"/>
+      <PCell targetCategory="2" parameterName="p17" beta="-0.14558560322727906" df="1"/>
+      <PCell targetCategory="0" parameterName="p18" beta="-1.687795976004103" df="1"/>
+      <PCell targetCategory="2" parameterName="p18" beta="-0.893971359910923" df="1"/>
+      <PCell targetCategory="0" parameterName="p19" beta="-2.1078200402532703" df="1"/>
+      <PCell targetCategory="2" parameterName="p19" beta="-1.6336171928407146" df="1"/>
+      <PCell targetCategory="0" parameterName="p20" beta="-1.005074820975563" df="1"/>
+      <PCell targetCategory="2" parameterName="p20" beta="-0.47003633970757686" df="1"/>
+    </ParamMatrix>
+  </GeneralRegressionModel>
+</PMML>

@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PMML version="4.2" xmlns="http://www.dmg.org/PMML-4_2">
+  <Header copyright="nicog">
+    <Application name="KNIME" version="5.8.0"/>
+  </Header>
+  <DataDictionary numberOfFields="21">
+    <DataField name="Temperature" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.84388865952023" rightMargin="1.6701208874238447"/>
+    </DataField>
+    <DataField name="Age" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7378339545314165" rightMargin="1.6926486084493269"/>
+    </DataField>
+    <DataField name="BMI" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7235595964330368" rightMargin="1.746749426136797"/>
+    </DataField>
+    <DataField name="Humidity" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7943989226719061" rightMargin="1.7246743508786249"/>
+    </DataField>
+    <DataField name="AQI" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.7300505734669058" rightMargin="1.744072384362836"/>
+    </DataField>
+    <DataField name="Heart_Rate" optype="continuous" dataType="double">
+      <Interval closure="closedClosed" leftMargin="-1.709137413868585" rightMargin="1.684701771732258"/>
+    </DataField>
+    <DataField name="Gender_Male" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Headache_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Body_Ache_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Fatigue_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Chronic_Conditions_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Allergies_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Smoking_History_Yes" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Alcohol_Consumption_Yes" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Physical_Activity_Moderate" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Physical_Activity_Sedentary" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Diet_Type_Vegan" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Diet_Type_Vegetarian" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Blood_Pressure_Low" optype="categorical" dataType="string">
+      <Value value="False"/>
+      <Value value="True"/>
+    </DataField>
+    <DataField name="Blood_Pressure_Normal" optype="categorical" dataType="string">
+      <Value value="True"/>
+      <Value value="False"/>
+    </DataField>
+    <DataField name="Recommended_Medication" optype="categorical" dataType="string">
+      <Value value="0"/>
+      <Value value="2"/>
+      <Value value="1"/>
+    </DataField>
+  </DataDictionary>
+  <NaiveBayesModel isScorable="true" modelName="KNIME PMML Naive Bayes model" threshold="1.0E-4" functionName="classification">
+    <MiningSchema>
+      <MiningField name="Temperature" invalidValueTreatment="asIs"/>
+      <MiningField name="Age" invalidValueTreatment="asIs"/>
+      <MiningField name="BMI" invalidValueTreatment="asIs"/>
+      <MiningField name="Humidity" invalidValueTreatment="asIs"/>
+      <MiningField name="AQI" invalidValueTreatment="asIs"/>
+      <MiningField name="Heart_Rate" invalidValueTreatment="asIs"/>
+      <MiningField name="Gender_Male" invalidValueTreatment="asIs"/>
+      <MiningField name="Headache_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Body_Ache_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Fatigue_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Chronic_Conditions_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Allergies_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Smoking_History_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Alcohol_Consumption_Yes" invalidValueTreatment="asIs"/>
+      <MiningField name="Physical_Activity_Moderate" invalidValueTreatment="asIs"/>
+      <MiningField name="Physical_Activity_Sedentary" invalidValueTreatment="asIs"/>
+      <MiningField name="Diet_Type_Vegan" invalidValueTreatment="asIs"/>
+      <MiningField name="Diet_Type_Vegetarian" invalidValueTreatment="asIs"/>
+      <MiningField name="Blood_Pressure_Low" invalidValueTreatment="asIs"/>
+      <MiningField name="Blood_Pressure_Normal" invalidValueTreatment="asIs"/>
+      <MiningField name="Recommended_Medication" invalidValueTreatment="asIs" usageType="target"/>
+    </MiningSchema>
+    <BayesInputs>
+      <BayesInput fieldName="Temperature">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <TargetValueStats>
+          <TargetValueStat value="0">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="607"/>
+            <GaussianDistribution mean="0.07506737766805212" variance="1.1998565251403215"/>
+          </TargetValueStat>
+          <TargetValueStat value="1">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="609"/>
+            <GaussianDistribution mean="0.2653626289802678" variance="0.7936038184695596"/>
+          </TargetValueStat>
+          <TargetValueStat value="2">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="610"/>
+            <GaussianDistribution mean="-0.38091686054623114" variance="0.030058185978677782"/>
+          </TargetValueStat>
+        </TargetValueStats>
+      </BayesInput>
+      <BayesInput fieldName="Age">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <TargetValueStats>
+          <TargetValueStat value="0">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="607"/>
+            <GaussianDistribution mean="-0.08952627271313518" variance="0.9497993094696893"/>
+          </TargetValueStat>
+          <TargetValueStat value="1">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="609"/>
+            <GaussianDistribution mean="0.2536819286337354" variance="0.9933643367088494"/>
+          </TargetValueStat>
+          <TargetValueStat value="2">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="610"/>
+            <GaussianDistribution mean="0.20165646420848754" variance="0.9712935811789808"/>
+          </TargetValueStat>
+        </TargetValueStats>
+      </BayesInput>
+      <BayesInput fieldName="BMI">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <TargetValueStats>
+          <TargetValueStat value="0">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="607"/>
+            <GaussianDistribution mean="-0.018537819756343187" variance="0.9779511526072104"/>
+          </TargetValueStat>
+          <TargetValueStat value="1">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="609"/>
+            <GaussianDistribution mean="-0.12162978900400209" variance="0.6749309592994203"/>
+          </TargetValueStat>
+          <TargetValueStat value="2">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="610"/>
+            <GaussianDistribution mean="0.14585819091524024" variance="0.8469428247831673"/>
+          </TargetValueStat>
+        </TargetValueStats>
+      </BayesInput>
+      <BayesInput fieldName="Humidity">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <TargetValueStats>
+          <TargetValueStat value="0">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="607"/>
+            <GaussianDistribution mean="3.6709673753084144E-4" variance="1.0081547347899338"/>
+          </TargetValueStat>
+          <TargetValueStat value="1">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="609"/>
+            <GaussianDistribution mean="0.1789734733795796" variance="0.6709210783062196"/>
+          </TargetValueStat>
+          <TargetValueStat value="2">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="610"/>
+            <GaussianDistribution mean="-0.035082846311665236" variance="0.9013804351852508"/>
+          </TargetValueStat>
+        </TargetValueStats>
+      </BayesInput>
+      <BayesInput fieldName="AQI">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <TargetValueStats>
+          <TargetValueStat value="0">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="607"/>
+            <GaussianDistribution mean="-0.050080037632916755" variance="0.9969199268190908"/>
+          </TargetValueStat>
+          <TargetValueStat value="1">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="609"/>
+            <GaussianDistribution mean="0.405871411402132" variance="0.6999666251022205"/>
+          </TargetValueStat>
+          <TargetValueStat value="2">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="610"/>
+            <GaussianDistribution mean="0.02680682971439352" variance="0.9060568247480635"/>
+          </TargetValueStat>
+        </TargetValueStats>
+      </BayesInput>
+      <BayesInput fieldName="Heart_Rate">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <TargetValueStats>
+          <TargetValueStat value="0">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="607"/>
+            <GaussianDistribution mean="0.010426410730326453" variance="1.0100087451810438"/>
+          </TargetValueStat>
+          <TargetValueStat value="1">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="609"/>
+            <GaussianDistribution mean="0.08465004054595326" variance="0.6403066200876966"/>
+          </TargetValueStat>
+          <TargetValueStat value="2">
+            <Extension name="MissingValCounter" value="0"/>
+            <Extension name="noOfRows" value="610"/>
+            <GaussianDistribution mean="0.06347226401053553" variance="0.9485602485671615"/>
+          </TargetValueStat>
+        </TargetValueStats>
+      </BayesInput>
+      <BayesInput fieldName="Gender_Male">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="311.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="260.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="176.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="296.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="350.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="433.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Headache_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="293.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="245.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="99.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="314.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="365.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="510.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Body_Ache_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="300.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="442.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="397.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="307.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="168.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="212.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Fatigue_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="305.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="234.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="150.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="302.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="376.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="459.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Chronic_Conditions_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="292.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="207.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="303.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="315.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="403.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="306.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Allergies_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="282.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="380.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="389.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="325.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="230.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="220.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Smoking_History_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="293.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="204.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="150.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="314.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="406.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="459.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Alcohol_Consumption_Yes">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="327.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="369.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="445.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="280.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="241.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="164.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Physical_Activity_Moderate">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="194.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="244.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="285.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="413.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="366.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="324.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Physical_Activity_Sedentary">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="420.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="320.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="237.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="187.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="290.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="372.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Diet_Type_Vegan">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="210.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="247.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="238.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="397.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="363.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="371.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Diet_Type_Vegetarian">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="413.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="350.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="226.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="194.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="260.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="383.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Blood_Pressure_Low">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="396.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="361.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="187.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="211.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="249.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="422.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+      <BayesInput fieldName="Blood_Pressure_Normal">
+        <Extension name="numberOfMissingValues" value="0"/>
+        <PairCounts value="True">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="205.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="250.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="235.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+        <PairCounts value="False">
+          <TargetValueCounts>
+            <TargetValueCount value="0" count="402.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="2" count="360.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+            <TargetValueCount value="1" count="374.0">
+              <Extension name="MissingValCounter" value="0"/>
+            </TargetValueCount>
+          </TargetValueCounts>
+        </PairCounts>
+      </BayesInput>
+    </BayesInputs>
+    <BayesOutput fieldName="Recommended_Medication">
+      <Extension name="numberOfMissingValues" value="0"/>
+      <TargetValueCounts>
+        <TargetValueCount value="0" count="607.0"/>
+        <TargetValueCount value="2" count="610.0"/>
+        <TargetValueCount value="1" count="609.0"/>
+      </TargetValueCounts>
+    </BayesOutput>
+  </NaiveBayesModel>
+</PMML>
